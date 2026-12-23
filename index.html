@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://healthchecks.io https://hc-ping.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Casa">
+<title>Casa</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head><body><main>
+<section id="conectar" hidden>
+ <h1>Conectar</h1>
+ <p class="s">Pega la llave de healthchecks.io (Project Settings, API Access, "API key"). Se guarda solo en este teléfono.</p>
+ <form id="fc"><input id="llave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Llave" required>
+ <select id="reloj" aria-label="Reloj" hidden></select>
+ <button class="g p">Conectar</button></form><p id="ec" class="err" role="status"></p>
+</section>
+<section id="inicio" hidden>
+ <header><div><h1 id="saludo"></h1><p class="s" id="fecha"></p></div><button data-ir="ajustes" aria-label="Configuración">⚙︎</button></header>
+ <div class="e" id="est" role="status"><b id="et">Cargando…</b><span id="ed"></span></div>
+ <div id="cams"></div>
+ <button class="g" id="pausar" hidden>Pausar alertas</button>
+ <button class="g p" id="reactivar" hidden>Reactivar alertas</button>
+</section>
+<section id="camara" hidden>
+ <header><button data-ir="inicio">Inicio</button></header>
+ <h1 id="cn"></h1><p class="s" id="resumen"></p><ul id="ch"></ul>
+ <form id="fn"><label for="alias">Nombre en esta app</label><input id="alias" maxlength="40"><button class="g">Guardar nombre</button></form>
+ <button class="g" id="quitar">Quitar de la lista</button>
+</section>
+<section id="ajustes" hidden>
+ <header><button data-ir="inicio">Inicio</button></header><h1>Configuración</h1>
+ <p class="s" id="info"></p>
+ <button class="g" id="salir">Cerrar sesión</button>
+</section>
+</main><script src="app.js"></script></body></html>
